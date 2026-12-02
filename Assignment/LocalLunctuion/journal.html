@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Junction | My Journal</title>
+<style>
+:root {
+    --orange: #df7044;
+    --orange-dark: #c85d34;
+    --cream: #fff8f3;
+    --ink: #302720;
+    --muted: #88796f;
+    --line: #f0e4db;
+    --white: #fff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+}
+header {
+    min-height: 58px;
+    padding: 12px 7%;
+    background: var(--orange);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+.logo { color: white; text-decoration: none; font-size: 19px; font-weight: 800; }
+.logo span { color: #fff0d6; }
+nav { display: flex; gap: 25px; }
+nav a {
+    color: white; text-decoration: none; font-size: 12px;
+    font-weight: 700; transition: color .2s;
+}
+nav a:hover { color: #ffe0c8; }
+.hero {
+    min-height: 255px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 35px 20px;
+    color: white;
+    background:
+      linear-gradient(90deg, rgba(45,30,20,.72), rgba(45,30,20,.42)),
+      url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=2000&q=85")
+      center 48% / cover;
+}
+.hero .eyebrow {
+    text-transform: uppercase; letter-spacing: 3px; font-size: 11px;
+    font-weight: bold; color: #ffe1c8; margin-bottom: 12px;
+}
+.hero h1 { font: 500 clamp(34px, 5vw, 54px)/1.2 Georgia, serif; }
+.hero p { font-size: 14px; margin-top: 10px; }
+main { width: min(1120px, 92%); margin: 38px auto 55px; }
+.section-heading { text-align: center; margin-bottom: 27px; }
+.section-heading h2 { font: 500 29px Georgia, serif; }
+.section-heading p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.layout {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .8fr);
+    gap: 22px; align-items: start;
+}
+.panel {
+    background: var(--white); border: 1px solid var(--line);
+    border-radius: 9px; padding: 25px;
+    box-shadow: 0 4px 14px rgba(80,45,20,.055);
+}
+.panel + .panel { margin-top: 20px; }
+.panel-heading {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 21px;
+}
+.panel-heading h2, .panel-heading h3 { font: 500 23px Georgia, serif; }
+.tag {
+    display: inline-block; background: #fff0e8; color: var(--orange-dark);
+    border-radius: 20px; padding: 4px 10px; font-size: 11px; white-space: nowrap;
+}
+.field { margin-bottom: 17px; }
+label {
+    display: block; margin-bottom: 7px; color: #75675e;
+    font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase;
+}
+input, select, textarea {
+    width: 100%; border: 1px solid #eaded5; border-radius: 6px;
+    background: #fffdfa; color: var(--ink); padding: 12px 13px;
+    font: 14px Arial, Helvetica, sans-serif;
+}
+textarea { min-height: 205px; resize: vertical; line-height: 1.8; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #df704455; border-color: var(--orange); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hint { color: var(--muted); font-size: 11px; margin-top: 8px; }
+.button {
+    display: inline-block; border: 0; border-radius: 5px; padding: 12px 18px;
+    background: var(--orange); color: white; font-size: 13px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--orange-dark); }
+.button-light { background: #fff0e8; color: var(--orange-dark); }
+.button-light:hover { background: #ffe2d3; }
+.date-card { background: #fff2e9; border-color: #f5dfd0; text-align: center; }
+.date-card .eyebrow { color: var(--orange-dark); font-size: 10px; letter-spacing: 2px; font-weight: 800; }
+.date-card h3 { font: 500 32px Georgia, serif; margin: 8px 0 0; }
+.date-card p { color: #78665b; font-size: 13px; }
+.quote { font: 20px/1.55 Georgia, serif; color: #76503c; }
+.quote-by { color: var(--muted); font-size: 12px; margin-top: 12px; }
+.prompt-list { display: grid; gap: 9px; }
+.prompt {
+    display: block; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fffdfa; color: #6f594b;
+    font-size: 12px; text-decoration: none;
+}
+.prompt:hover { border-color: var(--orange); background: #fff8f3; }
+.entries-section { margin-top: 35px; }
+.entries-heading { margin-bottom: 17px; text-align: center; }
+.entries-heading h2 { font: 500 29px Georgia, serif; }
+.entries-heading p { color: var(--muted); font-size: 13px; }
+.entries-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.entry-card {
+    min-width: 0; background: white; border: 1px solid var(--line);
+    border-radius: 8px; padding: 19px; box-shadow: 0 3px 12px #502d1408;
+}
+.entry-date { font-size: 11px; color: var(--orange-dark); font-weight: 700; }
+.entry-card h3 { font: 500 19px Georgia, serif; margin: 7px 0; overflow-wrap: anywhere; }
+.entry-mood {
+    display: inline-block; background: #fff0e8; color: #a75130;
+    padding: 3px 8px; border-radius: 20px; font-size: 10px; margin-bottom: 10px;
+}
+.entry-card p { color: #7d7168; font-size: 12px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty {
+    grid-column: 1 / -1; background: white; border: 1px dashed #e7cbb9;
+    border-radius: 8px; padding: 27px 20px; text-align: center; color: var(--muted); font-size: 13px;
+}
+footer { background: var(--orange); color: white; text-align: center; padding: 20px; font-size: 11px; }
+footer strong { display: block; font-size: 14px; margin-bottom: 4px; }
+@media (max-width: 800px) {
+    header { padding-left: 4%; padding-right: 4%; }
+    nav { gap: 13px; }
+    .layout { grid-template-columns: 1fr; }
+    .entries-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+    header { align-items: flex-start; flex-wrap: wrap; }
+    nav { flex-wrap: wrap; gap: 8px 14px; }
+    .hero { min-height: 215px; }
+    main { margin-top: 27px; }
+    .panel { padding: 19px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .entries-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">🍽 Local Junction <span>✦</span></a>
+    <nav>
+    <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="index.html#about">About</a>
+        <a href="login.html">Login</a>
+        <a href="destination.html">Destination</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <div class="eyebrow">A little pause in your day</div>
+        <h1>Your Daily Trip Journal</h1>
+        <p>Fresh thoughts, honest feelings, and moments worth keeping.</p>
+    </div>
+</section>
+
+<main>
+    <section class="section-heading">
+        <h2>Make Room for Your Trip</h2>
+        <p>A warm little corner to reflect, reset, and remember.</p>
+    </section>
+
+    <div class="layout">
+        <section class="panel" id="write">
+            <div class="panel-heading">
+                <h2>Today's Entry</h2>
+                <span class="tag">✦ Your space</span>
+            </div>
+
+            <!-- Entries are saved in this browser using localStorage. This is not cloud storage. -->
+            <form id="journal-form">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="entry-date">Journal date</label>
+                        <input type="date" id="entry-date" name="date">
+                    </div>
+                    <div class="field">
+                        <label for="mood">Today's mood</label>
+                        <select id="mood" name="mood">
+                            <option> Happy</option>
+                            <option> Peaceful</option>
+                            <option> Grateful</option>
+                            <option> Excited</option>
+                            <option> Okay</option>
+                            <option> Sad</option>
+                            <option> Anxious</option>
+                            <option> Tired</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="entry-title">Give this day a title</label>
+                    <input type="text" id="entry-title" name="title" placeholder="e.g. Small things, good day...">
+                </div>
+
+                <div class="field">
+                    <label for="entry-content">What would you like to remember?</label>
+                    <textarea id="entry-content" name="thoughts" placeholder="Dear journal, today I felt...
+
+One thing I'm grateful for is..."></textarea>
+                    <p class="hint">Take your time. There is no right or wrong way to write.</p>
+                </div>
+
+                <button class="button" type="submit">Finish Writing ✦</button>
+                <button class="button button-light" type="reset">Clear Form</button>
+            </form>
+        </section>
+
+        <aside>
+            <section class="panel date-card">
+                <div class="eyebrow">A NEW PAGE</div>
+                <h3>One day at a time.</h3>
+                <p>Your story is made of little moments.</p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading"><h2>Check List</h2></div>
+                <p class="quote">“Visit kasar devi”</p>
+                <p class="quote">“Visit kasar kitchen”</p>
+                <p class="quote">“Take Prasad”</p>
+            </section>
+        </aside>
+    </div>
+
+    <section class="entries-section" id="entries">
+        <div class="entries-heading">
+            <h2>My Journal Entries</h2>
+            <p>A few sample cards showing how your memories could look.</p>
+        </div>
+        <div class="entries-grid" id="entries-grid">
+            <article class="entry-card">
+                <div class="entry-date">SAMPLE ENTRY · 01</div>
+                <h3>A Slow Sunday</h3>
+                <span class="entry-mood"> Peaceful</span>
+                <p>Today I took things slowly, enjoyed a quiet moment, and reminded myself that rest is productive too.</p>
+            </article>
+            <article class="entry-card">
+                <div class="entry-date">SAMPLE ENTRY · 02</div>
+                <h3>Little Wins</h3>
+                <span class="entry-mood"> Happy</span>
+                <p>I made progress on something I had been putting off. Small steps still move me forward.</p>
+            </article>
+            <article class="entry-card">
+                <div class="entry-date">SAMPLE ENTRY · 03</div>
+                <h3>Things I'm Grateful For</h3>
+                <span class="entry-mood"> Grateful</span>
+                <p>Good conversations, a warm meal, and a little time to myself. Today, that was enough.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer id="about">
+    <strong>Local Junction ✦ Journal</strong>
+    A little space to slow down and savour your day.
+</footer>
+<script>
+    // Journal entries are stored only in this browser on this device.
+    const journalForm = document.getElementById("journal-form");
+    const entriesGrid = document.getElementById("entries-grid");
+    const storageKey = "localJunctionJournalEntries";
+
+    function readJournalEntries() {
+        try {
+            return JSON.parse(localStorage.getItem(storageKey) || "[]");
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function renderJournalEntries() {
+        const entries = readJournalEntries();
+        document.querySelectorAll(".saved-entry").forEach(card => card.remove());
+        entries.slice().reverse().forEach(entry => {
+            const card = document.createElement("article");
+            card.className = "entry-card saved-entry";
+            const date = document.createElement("div");
+            date.className = "entry-date";
+            date.textContent = entry.date || "Undated entry";
+            const title = document.createElement("h3");
+            title.textContent = entry.title || "Untitled entry";
+            const mood = document.createElement("span");
+            mood.className = "entry-mood";
+            mood.textContent = entry.mood || "Mood not selected";
+            const thoughts = document.createElement("p");
+            thoughts.textContent = entry.thoughts || "";
+            card.append(date, title, mood, thoughts);
+            entriesGrid.prepend(card);
+        });
+    }
+
+    journalForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const thoughts = document.getElementById("entry-content").value.trim();
+        const title = document.getElementById("entry-title").value.trim();
+        if (!title && !thoughts) {
+            alert("Please enter a title or write something before saving.");
+            return;
+        }
+        const entries = readJournalEntries();
+        entries.push({
+            date: document.getElementById("entry-date").value || new Date().toISOString().slice(0, 10),
+            mood: document.getElementById("mood").value.trim(),
+            title,
+            thoughts
+        });
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(entries));
+            journalForm.reset();
+            renderJournalEntries();
+            alert("Your journal entry has been saved in this browser.");
+        } catch (error) {
+            alert("The entry could not be saved. Your browser storage may be unavailable or full.");
+        }
+    });
+
+    renderJournalEntries();
+</script>
+</body>
+</html>

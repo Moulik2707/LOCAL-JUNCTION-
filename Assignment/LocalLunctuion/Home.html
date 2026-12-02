@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Junction | Discover Great Food</title>
+
+<style>
+/* GENERAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffaf5;
+    color: #302b27;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+:root {
+    --orange: #d96943;
+    --orange-dark: #bb5030;
+    --cream: #fffaf5;
+    --dark: #302b27;
+    --muted: #746b65;
+}
+
+/* NAVBAR */
+header {
+    background: var(--orange);
+    color: white;
+    padding: 0 5%;
+    min-height: 58px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px #00000015;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+nav a {
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+nav a:hover {
+    opacity: 0.75;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 590px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, #1b1713b8, #1b17134d),
+        url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+    color: white;
+}
+
+.hero-content {
+    max-width: 660px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #ffe0ce;
+    background: #ffffff1c;
+    border: 1px solid #ffffff66;
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: #ffb18f;
+}
+
+.hero p {
+    max-width: 530px;
+    font-size: 17px;
+    color: #f5eee9;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 6px;
+    background: var(--orange);
+    color: white;
+    font-weight: 700;
+    border: 2px solid var(--orange);
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: var(--orange-dark);
+    border-color: var(--orange-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: white;
+    margin-left: 10px;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--dark);
+    border-color: white;
+}
+
+/* SECTION COMMON STYLES */
+section {
+    scroll-margin-top: 75px;
+}
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 42px;
+}
+
+.section-heading .small-title {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    margin: 10px 0 14px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+/* FOOD MENU CARDS */
+.menu-section {
+    background: var(--cream);
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 27px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px #51331c12;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #51331c20;
+}
+
+.food-card img {
+    height: 230px;
+}
+
+.food-info {
+    padding: 22px;
+}
+
+.food-info h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.food-info p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.food-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.price {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.food-link {
+    color: var(--orange-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ABOUT SECTION */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    background: #f6ede4;
+}
+
+.about-image img {
+    height: 440px;
+    border-radius: 12px;
+}
+
+.about-content .small-title {
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.about-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 45px);
+    line-height: 1.2;
+    margin: 13px 0 20px;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+/* DESTINATION SECTION */
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.destination-card {
+    position: relative;
+    height: 310px;
+    overflow: hidden;
+    border-radius: 12px;
+    color: white;
+    background: #49392f;
+}
+
+.destination-card img {
+    height: 100%;
+    transition: transform 0.4s;
+}
+
+.destination-card:hover img {
+    transform: scale(1.06);
+}
+
+.destination-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 35%, #17120edb);
+}
+
+.destination-info {
+    position: absolute;
+    z-index: 1;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+}
+
+.destination-info h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+}
+
+.destination-info p {
+    font-size: 13px;
+    color: #f5e7de;
+}
+
+/* JOURNAL */
+.journal {
+    background: #f6ede4;
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.journal-card {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.journal-card img {
+    height: 100%;
+    min-height: 210px;
+}
+
+.journal-info {
+    padding: 22px;
+}
+
+.journal-info small {
+    color: var(--orange-dark);
+    font-weight: 700;
+}
+
+.journal-info h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    line-height: 1.3;
+    margin: 9px 0;
+}
+
+.journal-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CTA */
+.cta {
+    text-align: center;
+    padding: 75px 8%;
+    background: var(--orange);
+    color: white;
+}
+
+.cta h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 12px;
+}
+
+.cta p {
+    margin-bottom: 25px;
+    color: #fff0e9;
+}
+
+.cta .btn {
+    background: white;
+    color: var(--orange-dark);
+    border-color: white;
+}
+
+.cta .btn:hover {
+    background: #fff0e9;
+}
+
+/* FOOTER */
+footer {
+    background: #302b27;
+    color: #f9eee7;
+    padding: 38px 8% 20px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding-bottom: 25px;
+}
+
+.footer-top p {
+    color: #d5c6bc;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-links a {
+    font-size: 14px;
+    color: #f9eee7;
+}
+
+.footer-links a:hover {
+    color: #ffb18f;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff20;
+    text-align: center;
+    padding-top: 18px;
+    font-size: 12px;
+    color: #c6b6ac;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    header {
+        padding: 14px 5%;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .food-grid,
+    .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about {
+        gap: 30px;
+    }
+
+    .journal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding-bottom: 8px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 70px 6%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 11px 17px;
+        font-size: 14px;
+    }
+
+    .btn-outline {
+        margin-left: 5px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .food-grid,
+    .destination-grid,
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card img {
+        height: 230px;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .destination-card {
+        height: 280px;
+    }
+
+    .journal-card {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-card img {
+        height: 210px;
+    }
+
+    .cta {
+        padding: 55px 6%;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header>
+    <a href="#home" class="logo">🍔 Local Junction 🍔</a>
+
+    <nav>
+        <a href="journal.html">Journal</a>
+        <a href="menu.html">Menu</a>
+        <a href="Home.html#about">About</a>
+        <a href="Login.html">Login</a>
+        <a href="destination.html">Destination</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">GOOD FOOD. GOOD MOOD.</span>
+
+        <h1>
+            Discover the joy<br>
+            of <span>great food.</span>
+        </h1>
+
+        <p>
+            Welcome to Local Junction, where delicious flavors,
+            fresh ingredients, and unforgettable food experiences
+            come together. Your next favorite meal starts here.
+        </p>
+
+        <a href="#menu" class="btn">Explore Our Menu →</a>
+        <a href="#about" class="btn btn-outline">Our Story</a>
+    </div>
+</section>
+
+<!-- MENU SECTION -->
+<section class="section menu-section" id="menu">
+    <div class="section-heading">
+        <span class="small-title">From Our Kitchen</span>
+        <h2>Explore Our Favorites</h2>
+        <p>
+            Discover delicious dishes made with fresh ingredients
+            and a whole lot of love.
+        </p>
+    </div>
+
+    <div class="food-grid">
+
+        <!-- FOOD CARD 1: MANDUA KI THALI -->
+        <article class="food-card">
+            <img
+                src="https://cdn.shopify.com/s/files/1/0603/0180/3759/files/pahadifood-blog-img-2.jpg?v=1776151760"
+                alt="Traditional Uttarakhand Mandua Ki Thali"
+                loading="lazy">
+
+            <div class="food-info">
+                <h3>Mandua Ki Thali</h3>
+                <p>A crispy crust topped with rich sauce, cheese and herbs.</p>
+                <div class="food-bottom">
+                    <span class="price">Our Special</span>
+                    <a href="#contact" class="food-link">Discover →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- FOOD CARD 2: CLASSIC DUBUK -->
+        <article class="food-card">
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgbyVxvPKyMilgtgH_kFIlavkrwrz7W9QWJj6SA-rHSmVhM1PPleIB0b0&s=10"
+                alt="Traditional Uttarakhand Dubuk"
+                loading="lazy">
+
+            <div class="food-info">
+                <h3>Classic Dubuk</h3>
+                <p>tastiest food and exquisite state food out of all the delicious cuisines of Uttarakhand.</p>
+                <div class="food-bottom">
+                    <span class="price">Customer Favorite</span>
+                    <a href="#contact" class="food-link">Discover →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- FOOD CARD 3: FRESH & HEALTHY -->
+        <article class="food-card">
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIsW7LyJOv_hqqhxvMD6DsMKhO54J8-tyNbasLt6R0zSLJoBAmNaMq5RuH&s=10"
+                alt="Fresh Himalayan fruits"
+                loading="lazy">
+
+            <div class="food-info">
+                <h3>Fresh & Healthy</h3>
+                <p>A colorful combination of fresh vegetables and flavor.</p>
+                <div class="food-bottom">
+                    <span class="price">Freshly Prepared</span>
+                    <a href="#contact" class="food-link">Discover →</a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section about" id="about">
+
+    <div class="about-image">
+        <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+            alt="Beautifully presented restaurant food"
+            loading="lazy">
+    </div>
+
+    <div class="about-content">
+        <span class="small-title">A Little About Us</span>
+
+        <h2>More Than Food,<br>It's an Experience.</h2>
+
+        <p>
+            At Local Junction, we believe every meal has a story.
+            We bring people together through delicious food,
+            welcoming spaces, and memorable moments.
+        </p>
+
+        <p>
+            From comforting classics to exciting new flavors,
+            our goal is to make every visit something special.
+        </p>
+
+        <a href="#journal" class="btn">Discover Our Story →</a>
+    </div>
+
+</section>
+
+<!-- DESTINATION SECTION -->
+<section class="section" id="destination">
+
+    <div class="section-heading">
+        <span class="small-title">Find Your Next Favorite</span>
+        <h2>Food Worth Exploring</h2>
+        <p>
+            Every destination has a flavor. Find inspiration
+            for your next delicious adventure.
+        </p>
+    </div>
+
+    <div class="destination-grid">
+
+        <a href="#menu" class="destination-card">
+            <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+                alt="Cozy restaurant interior"
+                loading="lazy">
+
+            <div class="destination-info">
+                <h3>Cozy Corners</h3>
+                <p>Discover inviting dining experiences.</p>
+            </div>
+        </a>
+
+        <a href="#menu" class="destination-card">
+            <img
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80"
+                alt="Delicious grilled food"
+                loading="lazy">
+
+            <div class="destination-info">
+                <h3>Local Flavors</h3>
+                <p>Celebrate the taste of great food.</p>
+            </div>
+        </a>
+
+        <a href="#menu" class="destination-card">
+            <img
+                src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/d2/71/62/getlstd-property-photo.jpg"
+                alt="Warm and welcoming dining space"
+                loading="lazy">
+
+            <div class="destination-info">
+                <h3>Hidden Gems</h3>
+                <p>Find your next memorable experience.</p>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- JOURNAL SECTION -->
+<section class="section journal" id="journal">
+
+    <div class="section-heading">
+        <span class="small-title">The Food Journal</span>
+        <h2>Stories Served Fresh</h2>
+        <p>
+            Get inspired with food stories, culinary discoveries,
+            and ideas for your next outing.
+        </p>
+    </div>
+
+    <div class="journal-grid">
+
+        <article class="journal-card">
+            <img
+                src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=80"
+                alt="Fresh and colorful ingredients"
+                loading="lazy">
+
+            <div class="journal-info">
+                <small>FOOD & LIFESTYLE</small>
+                <h3>The Beauty of Fresh Ingredients</h3>
+                <p>
+                    Discover why simple ingredients can make
+                    every meal extraordinary.
+                </p>
+            </div>
+        </article>
+
+        <article class="journal-card">
+            <img
+                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80"
+                alt="Fine dining table setting"
+                loading="lazy">
+
+            <div class="journal-info">
+                <small>DINING EXPERIENCES</small>
+                <h3>Making Every Meal Memorable</h3>
+                <p>
+                    Great food tastes even better when shared
+                    with your favorite people.
+                </p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta" id="contact">
+    <h2>Your Next Food Adventure Awaits</h2>
+    <p>
+        Come hungry, leave happy. Let's make every bite count.
+    </p>
+    <a href="menu.html" class="btn">Explore the Menu →</a>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div>
+        </div>
+
+        <div>
+            <a href="#home" class="logo">🍔 Local Junction 🍔</a>
+            <p style="margin-top: 10px;">
+                Bringing people together, one delicious meal at a time.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="journal.html">Journal</a>
+            <a href="menu.html">Menu</a>
+            <a href="Home.html#about">About</a>
+            <a href="Login.html">Login</a>
+            <a href="destination.html">Destination</a>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2026 Local Junction. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

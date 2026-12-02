@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Junction - Menu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff7f1;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ed6336;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffe0a8;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 360px;
+            text-align: center;
+            padding: 55px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #8b4a32;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+                url("menu-bg.jpg");
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero h1 {
+            color: #fff;
+            font-size: 38px;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero p {
+            color: #fff;
+            font-size: 16px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Menu heading */
+        .menu-section {
+            padding: 40px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .category {
+            background: white;
+            border: 1px solid #ed6336;
+            color: #ed6336;
+            border-radius: 25px;
+            padding: 10px 22px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .category:hover {
+            background: #ed6336;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px #ed633644;
+        }
+
+        /* Cards Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        /* Individual Card */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            border: 1px solid #f0e5dd;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+            animation: appear 0.7s ease both;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(237, 99, 54, 0.2);
+            border-color: #ed6336;
+        }
+
+        .card h3 {
+            color: #333;
+            font-size: 19px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .card:hover h3 {
+            color: #ed6336;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 42px;
+            margin-bottom: 16px;
+        }
+
+        .price {
+            color: #ed6336;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #fff0e8;
+            color: #d9532a;
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .order-btn {
+            display: inline-block;
+            background: #ed6336;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            background: #c94722;
+            transform: scale(1.07);
+        }
+
+        /* Staggered card animation */
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:nth-child(2)  { animation-delay: 0.05s; }
+        .card:nth-child(3)  { animation-delay: 0.10s; }
+        .card:nth-child(4)  { animation-delay: 0.15s; }
+        .card:nth-child(5)  { animation-delay: 0.20s; }
+        .card:nth-child(6)  { animation-delay: 0.25s; }
+        .card:nth-child(7)  { animation-delay: 0.30s; }
+        .card:nth-child(8)  { animation-delay: 0.35s; }
+        .card:nth-child(9)  { animation-delay: 0.40s; }
+        .card:nth-child(10) { animation-delay: 0.45s; }
+        .card:nth-child(11) { animation-delay: 0.50s; }
+        .card:nth-child(12) { animation-delay: 0.55s; }
+
+        /* Footer */
+        footer {
+            background: #ed6336;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            nav h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>🍔 Local Junction 🍔</h2>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="destination.html">Destination</a>
+            <a href="index.html#about">About</a>
+            <a href="login.html">Login</a>
+            <a href="journal.html">Journal</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Our Delicious Menu</h1>
+        <p>Fresh Flavours, Great Taste, & Mesmerizing Food !</p>
+    </header>
+
+    <main class="menu-section">
+
+        <h2 class="section-title">Our Special Menu</h2>
+        <p class="section-description">
+            Explore your favourites at Local Junction
+        </p>
+
+        <div class="categories">
+            <a href="#all" class="category">All Items</a>
+            <a href="#bhang-ki-chutney" class="category">Bhang Ki Chutney</a>
+            <a href="#kumaoni-raita" class="category">Kumaoni Raita</a>
+            <a href="#phaanu" class="category">Phaanu</a>
+            <a href="#drinks" class="category">Buransh Juice</a>
+            <a href="#desserts" class="category">Desserts</a>
+        </div>
+
+        <div class="menu-grid" id="all">
+
+            <article class="card" id="burgers">
+                <span class="tag">Bestseller</span>
+                <h3>Kafuli</h3>
+                <p>This dish is a boon for all the diet-conscious people out there.</p>
+                <div class="price">₹149</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card" id="bhang-ki-chutney">
+                <span class="tag">Popular</span>
+                <h3>Bhang Ki Chutney</h3>
+                <p>We are not kidding! There is chutney made in Uttarakhand that is actually bhang ki chutney.</p>
+                <div class="price">₹249</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card" id="pasta">
+                <span class="tag">Chef's Choice</span>
+                <h3>Garhwal ka Fannah</h3>
+                <p>This heavenly Uttarakhand food is a staple of Mussoorie and is good enough to satiate both your eyes and stomach. </p>
+                <div class="price">₹179</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card" id="phaanu">
+                <span class="tag">Popular</span>
+                <h3>Phaanu</h3>
+                <p>Phaanu is a dish that is famous mostly in the Garhwal region of Uttarakhand.</p>
+                <div class="price">₹199</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card">
+                <span class="tag">Special</span>
+                <h3>Baadi</h3>
+                <p>Baadi is a famous Uttarakhand food that has mesmerised the locals and tourists for a long time, mainly by its lingering aroma and tangy taste.</p>
+                <div class="price">₹229</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card">
+                <span class="tag">Bestseller</span>
+                <h3>Kandalee Ka Saag</h3>
+                <p>This food of Uttarakhand which is highly popular among visitors and tourists is none other than the Kandalee Ka Saag.</p>
+                <div class="price">₹219</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card">
+                <span class="tag">Sweet Treat</span>
+                <h3>Waffle</h3>
+                <p>Golden waffles with a delicious sweet topping.</p>
+                <div class="price">₹129</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card">
+                <span class="tag">Fresh</span>
+                <h3>Singori</h3>
+                <p>A traditional Kumaoni sweet made with rich khoya and coconut, wrapped in aromatic maalu leaves.</p>
+                <div class="price">₹99</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card" id="desserts">
+                <span class="tag">Dessert</span>
+                <h3>Bal Mithai</h3>
+                <p> A famous Almora sweet made by roasting milk solids to a rich, caramelised brown.</p>
+                <div class="price">₹200</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card" id="drinks">
+                <span class="tag">Refreshing</span>
+                <h3>Buransh Juice</h3>
+                <p>A vibrant ruby-red beverage made from the petals of the wild Rhododendron arboreum (Buransh)</p>
+                <div class="price">₹119</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card" id="kumaoni-raita">
+                <span class="tag">Combo</span>
+                <h3>Kumaoni Raita </h3>
+                <p>Like the Bhang ki Chutney, Kumaoni Raita is yet another dish that accompanies every other cuisine of Uttrakhand.</p>
+                <div class="price">₹179</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+            <article class="card">
+                <span class="tag">Sweet Treat</span>
+                <h3>Dubuk</h3>
+                <p>Touted as one of the best dishes of Uttarakhand, Dubuk makes the people a fan by its indescribable taste.</p>
+                <div class="price">₹89</div>
+                <a href="login.html" class="order-btn">Order Now</a>
+            </article>
+
+        </div>
+    </main>
+
+    <footer id="about">
+        <h3>Local Junction</h3>
+        <p>Delicious Food Delivered | Contact Us: 9871293321</p>
+        <p>© 2026 Local Junction. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+```[cite: 3]

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Junction - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #fff7f1;
+        }
+
+        nav {
+            height: 55px;
+            background-color: #ed6336;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            color: white;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+                url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            background-color: #fffaf5;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: #ed6336;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #ed6336;
+        }
+
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .show-password input {
+            width: auto;
+            cursor: pointer;
+        }
+
+        #password-strength {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .forgot {
+            display: block;
+            text-align: right;
+            margin-top: -8px;
+            margin-bottom: 22px;
+            color: #ed6336;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background-color: #ed6336;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #d94d25;
+            transform: translateY(-2px);
+        }
+
+        .signup {
+            text-align: center;
+            margin-top: 22px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .signup a {
+            color: #ed6336;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .signup a:hover {
+            text-decoration: underline;
+        }
+
+        #login-message {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #fff7f1;
+            color: #555;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                height: auto;
+                padding: 12px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav h2 {
+                font-size: 17px;
+            }
+
+            nav div {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin-left: 0;
+                font-size: 11px;
+            }
+
+            .login-box {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>🍔 Local Junction 🍔</h2>
+
+        <div>
+            <a href="Home.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="Home.html#about">About</a>
+            <a href="destination.html">Destination</a>
+            <a href="journal.html">Journal</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="login-box">
+
+            <h1>Welcome Back!</h1>
+
+            <p class="subtitle">
+                Login to discover and enjoy delicious food 🍕
+            </p>
+
+            <form id="login-form">
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        minlength="6"
+                        required
+                    >
+
+                    <div class="show-password">
+                        <input type="checkbox" id="show-password">
+
+                        <label for="show-password">
+                            Show Password
+                        </label>
+                    </div>
+
+                    <small id="password-strength"></small>
+                </div>
+
+                <a href="#" class="forgot" id="forgot-link">
+                    Forgot Password?
+                </a>
+
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="signup">
+                Don't have an account?
+                <a href="#" id="signup-link">Sign Up</a>
+            </p>
+
+            <p id="login-message" role="status" aria-live="polite"></p>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 Local Junction | Devbhoomi ❤️
+    </footer>
+
+    <script>
+        const loginForm = document.getElementById("login-form");
+        const loginMessage = document.getElementById("login-message");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const showPassword = document.getElementById("show-password");
+        const passwordStrength = document.getElementById("password-strength");
+
+        function displayMessage(message, color) {
+            loginMessage.textContent = message;
+            loginMessage.style.color = color;
+        }
+
+        // Show / Hide Password
+        showPassword.addEventListener("change", function () {
+            password.type = this.checked ? "text" : "password";
+        });
+
+        // Password Strength Checker
+        password.addEventListener("input", function () {
+            const value = password.value;
+            let strength = 0;
+
+            if (value.length >= 6) strength++;
+            if (/[A-Z]/.test(value)) strength++;
+            if (/[0-9]/.test(value)) strength++;
+            if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+            if (value.length === 0) {
+                passwordStrength.textContent = "";
+            } else if (strength <= 1) {
+                passwordStrength.textContent = "Weak Password";
+                passwordStrength.style.color = "red";
+            } else if (strength <= 2) {
+                passwordStrength.textContent = "Medium Password";
+                passwordStrength.style.color = "orange";
+            } else {
+                passwordStrength.textContent = "Strong Password";
+                passwordStrength.style.color = "green";
+            }
+        });
+
+        // Login Form Validation
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const emailValue = email.value.trim();
+            const passwordValue = password.value;
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(emailValue)) {
+                displayMessage("Please enter a valid email address.", "red");
+                email.focus();
+                return;
+            }
+
+            if (passwordValue.length < 6) {
+                displayMessage("Password must contain at least 6 characters.", "red");
+                password.focus();
+                return;
+            }
+
+            displayMessage(
+                "Login successful! Redirecting to Home page...",
+                "green"
+            );
+
+            setTimeout(function () {
+                window.location.href = "Home.html";
+            }, 1000);
+        });
+
+        // Forgot Password
+        document.getElementById("forgot-link").addEventListener("click", function (event) {
+            event.preventDefault();
+
+            if (email.value.trim() === "") {
+                displayMessage("Please enter your email address first.", "red");
+                email.focus();
+            } else {
+                displayMessage(
+                    "Password recovery feature will be available soon!",
+                    "#ed6336"
+                );
+            }
+        });
+
+        // Sign Up
+        document.getElementById("signup-link").addEventListener("click", function (event) {
+            event.preventDefault();
+
+            displayMessage(
+                "Welcome! The Local Junction registration page is coming soon.",
+                "#ed6336"
+            );
+        });
+
+        // Clear Message When User Starts Typing
+        email.addEventListener("input", function () {
+            loginMessage.textContent = "";
+        });
+
+        password.addEventListener("input", function () {
+            loginMessage.textContent = "";
+        });
+    </script>
+
+</body>
+</html>
